@@ -725,6 +725,10 @@ function cv(v){if(!v)return'';if(v.indexOf(',')>=0||v.indexOf('"')>=0)return'"'+
 // ── Upload photo to GitHub ──
 function uploadPhotoToGitHub(filename, dataUrl, token){
   var b64 = dataUrl.split(',')[1];
+  // Warn if image is very large (> 15MB base64 ≈ ~11MB file)
+  if(b64.length > 15*1024*1024){
+    return Promise.resolve({_error:'La imagen '+filename+' es demasiado grande. Redúcela antes de subir.'});
+  }
   var apiUrl = 'https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+filename;
   var headers = {'Authorization':'token '+token,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json'};
   // Check if file already exists (need SHA to overwrite)
@@ -734,7 +738,8 @@ function uploadPhotoToGitHub(filename, dataUrl, token){
       var body={message:'Agregar foto '+filename+' desde Admin',content:b64};
       if(existing&&existing.sha) body.sha=existing.sha;
       return fetch(apiUrl,{method:'PUT',headers:headers,body:JSON.stringify(body)});
-    }).then(function(r){ return r.json(); });
+    }).then(function(r){ return r.json(); })
+    .catch(function(err){ return {_error:'Error de red: '+err.message}; });
 }
 
 // ── Save to GitHub ──
@@ -754,20 +759,47 @@ function saveToGitHub(){
 
   // Upload all new photos first
   document.getElementById('saveTxt').textContent='Subiendo '+newPhotos.length+' foto(s) a GitHub...';
+  var failedPhotos=[];
   var uploads=newPhotos.map(function(p){
     return uploadPhotoToGitHub(p.photo, localPhotos[p.photo], t)
       .then(function(d){
-        if(d.content){ p.source='csv'; delete localPhotos[p.photo]; toast('📷 '+p.photo+' subida'); }
-        else if(d.message){ toast('⚠ Foto '+p.photo+': '+d.message); }
+        if(d._error){
+          failedPhotos.push(p.photo);
+          toast('⚠ '+d._error);
+        } else if(d.content){
+          p.source='csv'; delete localPhotos[p.photo];
+          toast('📷 '+p.photo+' subida');
+        } else if(d.message){
+          failedPhotos.push(p.photo);
+          toast('⚠ Foto '+p.photo+': '+d.message);
+        }
       });
   });
 
-  Promise.all(uploads).then(function(){ saveCSV(t); });
+  Promise.all(uploads).then(function(){
+    if(failedPhotos.length>0){
+      // Mostrar error persistente — no guardar en CSV las fotos fallidas
+      document.getElementById('saveTxt').textContent=
+        '⚠ '+failedPhotos.length+' foto(s) no se subieron: '+failedPhotos.join(', ')+'. El catálogo se guardará SIN esas fotos.';
+      document.getElementById('saveDot').className='dot dirty';
+      // Guardar CSV solo con los productos cuya foto sí subió
+      saveCSV(t, failedPhotos);
+    } else {
+      saveCSV(t, []);
+    }
+  });
 }
 
-function saveCSV(t){
+function saveCSV(t, failedPhotos){
+  failedPhotos=failedPhotos||[];
   document.getElementById('saveTxt').textContent='Guardando catálogo...';
+  // Excluir temporalmente los productos con fotos fallidas del CSV
+  var origProducts=products;
+  if(failedPhotos.length>0){
+    products=products.filter(function(p){ return failedPhotos.indexOf(p.photo)<0; });
+  }
   var csv=buildCSV();
+  products=origProducts; // restaurar lista completa
   var b64=btoa(unescape(encodeURIComponent(csv)));
   var body={message:'Actualizar catálogo desde Admin — '+(new Date().toLocaleString('es-MX')),content:b64};
   if(csvSha) body.sha=csvSha;
@@ -927,6 +959,7 @@ saveToGitHub=function(){
     );
   }
   Promise.all(pending).then(function(){ _origSaveToGitHub(); });
+  // Note: site images override uses its own flow above
 };
 </script>
 </body>
