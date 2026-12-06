@@ -631,7 +631,10 @@ function makeCard(p){
   var opts='<option value="">— elige —</option>';
   CATS.forEach(function(c){opts+='<option value="'+c.id+'"'+(p.catId===c.id?' selected':'')+'>'+c.lbl+'</option>';});
   div.innerHTML=
-    '<img src="'+imgSrc+'" alt="'+esc(p.photo)+'" loading="lazy" onerror="this.style.opacity=\'.15\'">'+
+    '<div class="img-wrap" style="position:relative;cursor:pointer" data-uid="'+p.uid+'" data-action="changePhoto">'+
+      '<img src="'+imgSrc+'" alt="'+esc(p.photo)+'" loading="lazy" onerror="this.style.opacity=\'.15\'" style="width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#111">'+
+      '<div style="position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.7);color:#c8a84b;font-size:11px;padding:4px 8px;border-radius:5px;pointer-events:none">📷 Cambiar</div>'+
+    '</div>'+
     '<div class="card-body">'+
       '<div class="card-fname"><span title="'+esc(p.photo)+'">'+esc(p.photo)+'</span>'+
         '<button class="del-btn" data-uid="'+p.uid+'">×</button></div>'+
@@ -701,9 +704,32 @@ function onFieldInput(e){
 }
 
 function onGridClick(e){
-  var btn=e.target.closest('.del-btn'); if(!btn) return;
-  products=products.filter(function(p){return p.uid!==btn.dataset.uid;});
-  renderGrid(); markDirty();
+  // Delete button
+  var btn=e.target.closest('.del-btn');
+  if(btn){ products=products.filter(function(p){return p.uid!==btn.dataset.uid;}); renderGrid(); markDirty(); return; }
+  // Change photo (click on image wrap)
+  var wrap=e.target.closest('[data-action="changePhoto"]');
+  if(wrap){
+    var uid=wrap.dataset.uid;
+    var inp=document.createElement('input');
+    inp.type='file'; inp.accept='image/*';
+    inp.onchange=function(){
+      var file=inp.files[0]; if(!file) return;
+      var reader=new FileReader();
+      reader.onload=function(ev){
+        var prod=products.find(function(p){return p.uid===uid;});
+        if(!prod) return;
+        // Keep same filename so it overwrites in GitHub
+        localPhotos[prod.photo]=ev.target.result;
+        prod.source='local';
+        renderGrid(); markDirty();
+        toast('📷 Foto lista — da "Guardar en GitHub" para subirla');
+      };
+      reader.readAsDataURL(file);
+    };
+    inp.click();
+    return;
+  }
 }
 
 // ── Build CSV string ──
