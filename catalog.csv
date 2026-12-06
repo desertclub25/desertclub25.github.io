@@ -31,20 +31,17 @@ pa5,placa,627 Star Tan,300,PLACA ABS,img_0029.jpg,,,,true,1
 pa6,placa,Fighting Roosters,350,PLACA ABS,img_0030.jpg,,,,true,1
 pa7,placa,Four Aces,350,PLACA ABS,img_0031.jpg,,,,true,1
 pa8,placa,Four Leaf Clover,350,PLACA ABS,img_0032.jpg,,,,true,1
-pa9,placa,Gold Rooster Navy,300,PLACA ABS,img_0033.jpg,,,,true,0
 pa10,placa,Gold Tractor,300,PLACA ABS,img_0034.jpg,,,,true,1
 pa11,placa,727 Airplane Gold,300,PLACA ABS,img_0035.jpg,,,,true,1
 pa12,placa,Gold Combine,300,PLACA ABS,img_0036.jpg,,,,true,1
 pa14,placa,627 Black,300,PLACA ABS,img_0038.jpg,,,,true,1
 pa15,placa,Gold Rooster Black,300,PLACA ABS,img_0039.jpg,,,,true,1
-200,placa,MAIZ,380,PLACA ABS,img_0200.jpg,,,,true,1
-201,placa,PLUMA,380,PLACA ABS,img_0201.jpg,,,,true,1
 nf1,9forty,NY Yankees Heart Rojo,300,9FORTY,img_0040.jpg,,,,true,1
 nf2,9forty,NY Yankees World Series 1999,300,9FORTY,img_0041.jpg,,,,true,1
-nf3,9forty,LA Dodgers x Ohtani,300,9FORTY,img_0042.jpg,,,,true,0
+nf3,9forty,LA Dodgers x Ohtani,300,9FORTY,img_0042.jpg,,,,true,1
 nf4,9forty,LA Dodgers Katakana 17,300,9FORTY,img_0043.jpg,,,,true,1
 nf5,9forty,Atlanta Braves The Show,300,9FORTY,img_0044.jpg,,,,true,1
-nf6,9forty,LA Dodgers Rosas,300,9FORTY,img_0045.jpg,,,,true,0
+nf6,9forty,LA Dodgers Rosas,300,9FORTY,img_0045.jpg,,,,true,1
 nf7,9forty,Chicago Blackhawks,300,9FORTY,img_0046.jpg,,,,true,1
 nf8,9forty,NY Yankees Gold World Series,300,9FORTY,img_0047.jpg,,,,true,1
 nf9,9forty,LA Dodgers Stadium 60,300,9FORTY,img_0048.jpg,,,,true,1
@@ -55,6 +52,8 @@ nf13,9forty,OKC Thunder Champions,300,9FORTY,img_0052.jpg,,,,true,1
 nf14,9forty,Toronto Blue Jays Verde,300,9FORTY,img_0053.jpg,,,,true,1
 nf15,9forty,LA Dodgers Tan,300,9FORTY,img_0054.jpg,,,,true,1
 nf16,9forty,Chicago White Sox Sakura,300,9FORTY,img_0055.jpg,,,,true,1
+152,9forty,TORONTO,400,9FORTY,img_0152.jpg,71/4,,,true,1
+158,9forty,A,400,9FORTY,img_0158.jpg,71/4,,,true,1
 s7_1,59fifty,Blue Jays Black,400,59FIFTY,img_0056.jpg,7,,,true,1
 s7_2,59fifty,LA Dodgers Black,400,59FIFTY,img_0057.jpg,7,,,true,1
 s7_3,59fifty,Detroit Tigers Gold D,400,59FIFTY,img_0058.jpg,7,,,true,1
